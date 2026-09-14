@@ -1,27 +1,23 @@
 #include <iostream>
-#include <math.h>
 using namespace std;
 
-int exp1(int);
-double exp2(int);
-
 int main(){
-    for (int i = 4; i < 9; i++){
-        cout << "expression 1, x = " << i << ", answer = ";
-        cout << exp1(i) << endl;
+    int size;
+    cout << "Enter size of array: ";
+    cin >> size;
+
+    int *arr = new int[size];
+    int temp;
+    double sum = 0;
+    for(int i = 0; i<size; i++){
+        cout << "Enter value number "<<i+1<<": ";
+        cin >> temp;
+        *(arr+i) = temp;
+        sum += *(arr+i);
     }
-    cout << endl;
 
-    for (int i = 4; i < 9; i++){
-        cout << "expression 2, x = " << i << ", answer = ";
-        cout << exp2(i) << endl;
-    }
-}
+    cout << "\nSum of all entries is " << sum << endl;
+    cout << "Average of all entries is " << sum/size << endl;
 
-int exp1(int x){
-    return (4*pow(x,3) + 5*pow(x,2) + 3*x + 2);
-}
-
-double exp2(int x){
-    return (3*pow(x,2) + 7*x)/2 - 2*x/5;
+    delete[] arr; 
 }
