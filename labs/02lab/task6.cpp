@@ -19,6 +19,7 @@ int main(){
     cout << "First score: " << scores [0] << endl;
 
     delete[] scores;               // delete array
+    delete[] backup;
 
     return 0;
 }
