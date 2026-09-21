@@ -6,7 +6,7 @@ class Complex
 private:
     double real;
     double imag;
- 
+
 public:
     Complex()                       // default constructor
     {
@@ -60,3 +60,4 @@ int main()
  
     return 0;
 }
+
