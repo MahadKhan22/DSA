@@ -6,8 +6,8 @@ class Rectangle{
     public:
 
     // constructors
-    Rectangle()                   { length = 1.0; width = 1.0; }
-    Rectangle(double l, double w) { length = l; width = w; }
+    Rectangle()                   { length = 1.0; width = 1.0; } // default
+    Rectangle(double l, double w) { length = l; width = w; }     // parameterized
 
     // setters
     int setLength(double l)       { length = l; return 0;}
