@@ -70,13 +70,17 @@ int main(){
     second->next = third;
 
     third->data = 37;
-    // third.next already holds nullptr from constructor
+    third->next = nullptr;
 
     ListNode* temp = first;
     while (temp!=nullptr){
         cout << temp->data << " ";
         temp = temp->next;
     }
+
+    delete first;
+    delete second;
+    delete third;
 
     return 0;
 }
