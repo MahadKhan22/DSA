@@ -85,7 +85,20 @@ class LinkedList {
     }
 
     void InsertSorted(int value){
-        // task 5
+        ListNode* newnode = new ListNode();
+        newnode->data = value;
+        Search(value);
+        if(loc!=nullptr){
+            cout<<value<<" already in list. not inserted.\n";
+            return;
+        }
+        if(ploc==nullptr){InsertAtFront(value);} // didnt even move past start
+        else if(ploc==end){InsertAtEnd(value);}  // reached end
+        else{
+            newnode->next = ploc->next; // new points to the one after ploc
+            ploc->next = newnode;       // ploc points to new
+        }
+
     }
 
     void Delete(int value){
@@ -122,20 +135,16 @@ void ShowSearch(LinkedList& list, int value){
 }
 
 
-int main(){
+int main() {
     LinkedList list;
-    list.InsertAtEnd(10);
-    list.InsertAtEnd(20);
-    list.InsertAtEnd(30);
-    list.InsertAtEnd(40);
+    list.InsertSorted(40);   // empty list
+    list.InsertSorted(10);   // goes to the front
+    list.InsertSorted(30);   // goes in the middle
+    list.InsertSorted(20);   // goes in the middle
+    list.InsertSorted(50);   // goes to the end
+    list.InsertSorted(30);   // duplicate
     list.PrintList();
-
-    ShowSearch(list, 5);
-    ShowSearch(list, 10);
-    ShowSearch(list, 30);
-    ShowSearch(list, 25);
-    ShowSearch(list, 40);
-    ShowSearch(list, 50);
-
+    cout << "First value: " << list.start->data << endl;
+    cout << "Last value: " << list.end->data << endl;
     return 0;
 }
