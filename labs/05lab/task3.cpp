@@ -47,7 +47,11 @@ int binarySearch(int arr[], int n, int key) {
             {left = mid + 1;}
         else                    // val on left
             {right = mid - 1;}
+
+        cout << "Step " << step << ": low = " << left << ", high = " << right
+<< ", mid = " << mid << ", arr[mid] = " << arr[mid] << endl;
     }
+
     // not found
     return -1; 
 }
