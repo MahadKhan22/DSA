@@ -25,7 +25,7 @@ int countOccurrences(int arr[], int n, int key) {
     int count = 0;
     for(int i = 0; i < n; i++){
         if(arr[i] == key){ // if found
-            cout << "Key found at index: " << i << endl; // output index
+            cout<<"Key found at index: "<<i<<endl; // output index
             count++;
         }
     }
@@ -57,21 +57,21 @@ void selectionSort(int arr[], int n) {
 
 
 int main() {
-int n;
-cout << "Enter number of students: ";
-cin >> n;
-int marks[100];
-cout << "Enter " << n << " marks:" << endl;
-for (int i = 0; i < n; i++) {
-cin >> marks[i];
-}
-int key;
-cout << "Enter the marks to search: ";
-cin >> key;
-int count = countOccurrences(marks, n, key);
-if (count == 0)
-cout << key << " not found" << endl;
-else
-cout << key << " appears " << count << " times" << endl;
-return 0;
+    int n;
+    cout << "Enter number of students: ";
+    cin >> n;
+    int marks[100];
+    cout << "Enter " << n << " marks:" << endl;
+    for (int i = 0; i < n; i++) {
+        cin >> marks[i];
+    }
+    int key;
+    cout << "Enter the marks to search: ";
+    cin >> key;
+    int count = countOccurrences(marks, n, key);
+    if (count == 0)
+        cout << key << " not found" << endl;
+    else
+        cout << key << " appears " << count << " times" << endl;
+    return 0;
 }

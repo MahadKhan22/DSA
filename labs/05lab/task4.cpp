@@ -64,6 +64,7 @@ int binarySearch(int arr[], int n, int key) {
 // TASK 4(a): ascending bubble sort, print the array after every pass
 void bubbleSort(int arr[], int n) {
     int pass = 0;
+    int counter = 0;
     
     // outer loop
     for(int i = 0; i < n-1; i++){
@@ -77,6 +78,7 @@ void bubbleSort(int arr[], int n) {
                 arr[j+1] = arr[j];
                 arr[j] = temp;
                 swapped = true;
+                counter++;
             }
         }
 
@@ -88,7 +90,8 @@ void bubbleSort(int arr[], int n) {
             cout << "No swap in this pass: Array is sorted\n";
             break;
         }
-    }    
+    }
+    cout << "Swaps: "<<counter;    
 }
 
 // TASK 4(b): descending bubble sort
@@ -120,17 +123,19 @@ void selectionSort(int arr[], int n) {
 
 
 int main() {
-int a[] = {5, 3, 8, 1};
-cout << "Original: ";
-printArray(a, 4);
-bubbleSort(a, 4);
-int b[] = {1, 2, 3, 4, 5};
-cout << endl << "Original: ";
-printArray(b, 5);
-bubbleSort(b, 5);
-int c[] = {5, 3, 8, 1, 2};
-bubbleSortDescending(c, 5);
-cout << endl << "Descending: ";
-printArray(c, 5);
-return 0;
+    int a[] = {5, 3, 8, 1, 2};
+    cout << "Original: ";
+    printArray(a, 5);
+    bubbleSort(a, 5);
+
+    int b[] = {1, 2, 3, 4, 5};
+    cout << endl << "Original: ";
+    printArray(b, 5);
+    bubbleSort(b, 5);
+
+    int c[] = {5, 3, 8, 1, 2};
+    bubbleSortDescending(c, 5);
+    cout << endl << "Descending: ";
+    printArray(c, 5);
+    return 0;
 }

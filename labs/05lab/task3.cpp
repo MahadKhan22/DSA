@@ -48,12 +48,12 @@ int binarySearch(int arr[], int n, int key) {
         else                    // val on left
             {right = mid - 1;}
 
-        cout << "Step " << step << ": low = " << left << ", high = " << right
-<< ", mid = " << mid << ", arr[mid] = " << arr[mid] << endl;
+        // show trace
+        cout << "Step " << step << ": low = " << left <<
+         ", high = " << right << ", mid = " << mid <<
+         ", arr[mid] = " << arr[mid] << endl;
     }
-
-    // not found
-    return -1; 
+    return -1;  // not found 
 }
 
 // TASK 4(a): ascending bubble sort, print the array after every pass
@@ -74,19 +74,20 @@ void selectionSort(int arr[], int n) {
 
 
 int main() {
-int arr[] = {2, 3, 5, 8, 9, 12, 15, 20};
-int n = 8;
-cout << "Searching 15" << endl;
-int index = binarySearch(arr, n, 15);
-if (index != -1)
-cout << "15 found at index " << index << endl;
-else
-cout << "15 not found" << endl;
-cout << endl << "Searching 4" << endl;
-index = binarySearch(arr, n, 4);
-if (index != -1)
-cout << "4 found at index " << index << endl;
-else
-cout << "4 not found" << endl;
-return 0;
+    int arr[] = {2, 3, 5, 8, 9, 12, 15, 20};
+    int n = 8;
+    cout << "Searching 15" << endl;
+    int index = binarySearch(arr, n, 15);
+    if (index != -1)
+        cout << "15 found at index " << index << endl;
+    else
+        cout << "15 not found" << endl;
+    
+    cout << endl << "Searching 4" << endl;
+    index = binarySearch(arr, n, 4);
+    if (index != -1)
+        cout << "4 found at index " << index << endl;
+    else
+        cout << "4 not found" << endl;
+    return 0;
 }
