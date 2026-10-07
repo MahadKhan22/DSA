@@ -108,7 +108,27 @@ class Playlist{
     }
 
     void reversePlaylist(){
-        // todo
+        if(head==nullptr || head==tail){ 
+            return; // empty or singleton, already reversed
+
+        }else{ 
+                // tracking pointers
+            SongNode* f = nullptr; // former 
+            SongNode* c = head;    // current 
+            SongNode* l = head;    // latter
+
+                // reversal algorithm:
+            do{
+                l = l->next;
+                c->next = f;
+                f = c;
+                c = l;
+            }while(l != nullptr);
+
+                // relabel head & tail, f acts as temp
+            tail = head;
+            head = f;
+        }
     }
 
     void displayPlaylist(){
