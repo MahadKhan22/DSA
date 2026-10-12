@@ -79,7 +79,36 @@ class DoublyLinkedList {
 
 
 int main() {
-    
+    ListNode* n1 = new ListNode;
+    ListNode* n2 = new ListNode;
+    ListNode* n3 = new ListNode;
+
+    n1->data = 12;
+    n2->data = 99;
+    n3->data = 37;
+
+    n1->next = n2;
+    n2->next = n3;
+    n3->next = nullptr;
+
+    n3->prev = n2;
+    n2->prev = n1;
+    n1->prev = nullptr;
+
+    cout << "Forward:  ";
+    ListNode* temp = n1;
+    while(temp != nullptr){ // til end node
+        cout<<temp->data<<" <-> "; // print data
+        temp = temp->next; // move to next node
+    }cout << "NULL";
+
+    cout << "\nBackward: ";
+    temp = n3;
+    while(temp != nullptr){ // til start node
+        cout << temp->data << " <-> "; // print data
+        temp = temp->prev; // move to prev node
+    }cout << "NULL";
+
 
     // Each task gives you a main() to test your functions.
     return 0;
