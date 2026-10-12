@@ -5,23 +5,23 @@ using namespace std;
 class ListNode {
     public:
         int data; // the value stored in this node
-        ListNode* next; // address of the next node (nullptr at the end)
-        ListNode* prev; // address of the previous node (nullptr at the front)
+        ListNode* next = nullptr; // address of the next node (nullptr at the end)
+        ListNode* prev = nullptr; // address of the previous node (nullptr at the front)
 };
 
 
 // The list itself
 class DoublyLinkedList {
     public:
-        ListNode* start; // address of the first node
-        ListNode* last; // address of the last node
+        ListNode* head; // address of the first node
+        ListNode* tail; // address of the last node
         ListNode* loc; // used by Search(): node that holds the value
         ListNode* ploc; // used by Search(): node just before loc
  
     // Constructor: an empty list has no nodes, so every pointer is nullptr
     DoublyLinkedList() {
-        start = nullptr;
-        last = nullptr;
+        head = nullptr;
+        tail = nullptr;
         loc = nullptr;
         ploc = nullptr;
     }
@@ -89,11 +89,9 @@ int main() {
 
     n1->next = n2;
     n2->next = n3;
-    n3->next = nullptr;
 
     n3->prev = n2;
     n2->prev = n1;
-    n1->prev = nullptr;
 
     cout << "Forward:  ";
     ListNode* temp = n1;

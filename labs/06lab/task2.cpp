@@ -5,42 +5,71 @@ using namespace std;
 class ListNode {
     public:
         int data; // the value stored in this node
-        ListNode* next; // address of the next node (nullptr at the end)
-        ListNode* prev; // address of the previous node (nullptr at the front)
+        ListNode* next = nullptr; // address of the next node (nullptr at the end)
+        ListNode* prev = nullptr; // address of the previous node (nullptr at the front)
 };
 
 
 // The list itself
 class DoublyLinkedList {
     public:
-        ListNode* start; // address of the first node
-        ListNode* last; // address of the last node
+        ListNode* head; // address of the first node
+        ListNode* tail; // address of the last node
         ListNode* loc; // used by Search(): node that holds the value
         ListNode* ploc; // used by Search(): node just before loc
  
     // Constructor: an empty list has no nodes, so every pointer is nullptr
     DoublyLinkedList() {
-        start = nullptr;
-        last = nullptr;
+        head = nullptr;
+        tail = nullptr;
         loc = nullptr;
         ploc = nullptr;
     }
 
     bool IsEmpty() {
-        return start==nullptr;
+        return head==nullptr;
         return false; // replace this line
     }
 
     void InsertAtFront(int value) {
-        // TASK 2: write your code here
+        ListNode* newNode = new ListNode;
+        newNode->data = value;
+        if(IsEmpty()){
+            head = newNode;
+            tail = newNode;
+        }else{
+            newNode->next = head;
+            head->prev = newNode;
+            head = newNode;
+        }
     }
 
     void PrintList() {
-        // TASK 2: write your code here
+        if(IsEmpty()){
+            cout << "List is empty.\n";
+        }else{
+            cout << "List: ";
+            ListNode* temp = head;
+            while(temp!=nullptr){
+                cout << temp->data << " <-> ";
+                temp = temp->next;
+            }
+            cout << "NULL\n";
+        }
     }
 
     void PrintBackward() {
-        // TASK 2: write your code here
+        if(IsEmpty()){
+            cout << "List is empty.\n";
+        }else{
+            cout << "List: ";
+            ListNode* temp = tail;
+            while(temp!=nullptr){
+                cout << temp->data << " <-> ";
+                temp = temp->prev;
+            }
+            cout << "NULL\n";
+        }
     }
 
     void InsertAtEnd(int value) {
@@ -79,37 +108,15 @@ class DoublyLinkedList {
 
 
 int main() {
-    ListNode* n1 = new ListNode;
-    ListNode* n2 = new ListNode;
-    ListNode* n3 = new ListNode;
-
-    n1->data = 12;
-    n2->data = 99;
-    n3->data = 37;
-
-    n1->next = n2;
-    n2->next = n3;
-    n3->next = nullptr;
-
-    n3->prev = n2;
-    n2->prev = n1;
-    n1->prev = nullptr;
-
-    cout << "Forward:  ";
-    ListNode* temp = n1;
-    while(temp != nullptr){ // til end node
-        cout<<temp->data<<" <-> "; // print data
-        temp = temp->next; // move to next node
-    }cout << "NULL";
-
-    cout << "\nBackward: ";
-    temp = n3;
-    while(temp != nullptr){ // til start node
-        cout << temp->data << " <-> "; // print data
-        temp = temp->prev; // move to prev node
-    }cout << "NULL";
-
-
-    // Each task gives you a main() to test your functions.
+    DoublyLinkedList list; // empty list (constructor runs)
+    cout << boolalpha; // print true/false, not 1/0
+    cout << "Is the list empty? " << list.IsEmpty() << endl;
+    list.PrintList(); // prints the empty message
+    list.InsertAtFront(30);
+    list.InsertAtFront(20);
+    list.InsertAtFront(10);
+    list.PrintList(); // first to last
+    list.PrintBackward(); // last to first
+    cout << "Is the list empty? " << list.IsEmpty() << endl;
     return 0;
 }
