@@ -1,0 +1,6 @@
+build/
+*.exe
+results/games.csv
+results/summary.csv
+gui_screenshot.png
+.vscode/
