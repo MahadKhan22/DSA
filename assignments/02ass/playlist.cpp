@@ -1,5 +1,4 @@
 #include <iostream>
-#include <bits/stdc++.h>
 using namespace std;
 
 struct SongNode{
@@ -160,12 +159,12 @@ class Playlist{
 };
 
 int main(){
-    int choice, songID;
+    int choice, songID; // init choice and song vars
     string title, artist;
     double duration;
-    Playlist list;
+    Playlist list;      // init playlist
     do{
-        cout<<
+        cout<<                          // menu
         "\n--- Playlist Menu ---\n"<<
         "1. Add Song to End\n"<<
         "2. Add Song to Start\n"<<
@@ -182,6 +181,7 @@ int main(){
         switch (choice)
         {
         case 1:
+                // take inputs
             cout << "Enter song name: ";
             cin >> ws;
             getline(cin, title);
@@ -199,6 +199,7 @@ int main(){
             break;
         
         case 2:
+                // take inputs
             cout << "Enter song name: ";
             cin >> ws;
             getline(cin, title);

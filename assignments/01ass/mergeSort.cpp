@@ -3,7 +3,6 @@
 #include <cstdlib>
 using namespace std;
 
-
 void merge(int* arr, int left, int mid, int right){
     // find sizes for temp arrays
     int Lsize = mid - left + 1;
@@ -46,7 +45,6 @@ void merge(int* arr, int left, int mid, int right){
         // inc main arr index
         k++;
     }
-
 
     // whatever remains in either array, put in main array
     while(l < Lsize){
@@ -106,3 +104,4 @@ int main(){
 
     delete[] arr;
 }
+

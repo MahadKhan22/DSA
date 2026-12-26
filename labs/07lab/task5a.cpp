@@ -88,12 +88,12 @@ int main() {
             s.push(res);
         } else {
             string operand = "";
-            operand += ch; // push current char
-            s.push(operand); 
+            operand += ch; // current char to str
+            s.push(operand); // push current char
         }
     }
-
-    cout << "Infix expression: " << s.pop() << endl;
+    // output the only element left in s:
+    cout << "Infix expression: " << s.pop() << endl; 
 
     return 0;
 }
