@@ -1,0 +1,11 @@
+build/
+*.exe
+results/games.csv
+results/summary.csv
+.vscode/
+CODE_GUIDE.md 
+# prep for viva (written by mahad, do not mistake for AI)
+NOTES.md
+# personal notes (also written by me)
+
+
