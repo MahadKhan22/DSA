@@ -1,7 +1,8 @@
 #include "Solver.h"
-
-
-
+#include "RandomSolver.h"
+#include "HuntTargetSolver.h"
+#include "ProbabilitySolver.h"
+#include "BitboardSolver.h"
 
 using namespace std;
 
