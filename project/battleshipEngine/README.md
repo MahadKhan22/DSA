@@ -119,5 +119,3 @@ app/       main.cpp for the command line benchmark
 gui/       raylib gui
 results/   csv output goes here
 ```
-
-Every file is explained in `CODE_GUIDE.md`.
